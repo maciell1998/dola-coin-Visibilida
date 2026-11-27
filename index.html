@@ -1,91 +1,222 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081326">
-<meta name="description" content="Dola Coin — projeto digital focado em pagamentos e utilidade digital na BNB Smart Chain.">
-<title>Dola Coin (DOLA) — Pagamentos e utilidade digital</title>
-<style>
-:root{--bg:#071326;--panel:#0d1d36;--panel2:#112541;--gold:#e9bd62;--gold2:#f7df9c;--text:#f5f7fb;--muted:#aab7ca;--line:rgba(233,189,98,.2);--green:#79d5ae}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#193052 0,transparent 32rem),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(7,19,38,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.coinmark{width:39px;height:39px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:900;box-shadow:0 0 22px #e9bd6230}.brand span:last-child{color:var(--gold)}
-nav{display:flex;gap:25px;color:var(--muted);font-size:14px}nav a:hover{color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--gold);border-radius:999px;padding:12px 19px;color:#17130b;background:linear-gradient(135deg,var(--gold2),var(--gold));font-weight:800;cursor:pointer}.btn.secondary{background:transparent;color:var(--gold)}.btn:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
-.hero{padding:90px 0 78px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.045em;margin:16px 0}.hero h1 em{font-style:normal;color:var(--gold)}.lead{color:var(--muted);font-size:18px;max-width:610px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.note{font-size:12px;color:#8494ab;margin-top:18px}
-.hero-art{min-height:360px;display:grid;place-items:center;position:relative}.halo{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#e9bd6225 0,transparent 68%);border:1px solid #e9bd6240;box-shadow:0 0 80px #e9bd6214,inset 0 0 60px #e9bd6210}.bigcoin{width:225px;height:225px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff0b5,#d69a36 35%,#8c5b18 70%,#f5d887);box-shadow:inset 0 0 0 8px #fff4c65c,inset 0 0 0 13px #8e5b1c,0 25px 65px #0009;transform:rotate(-12deg);color:#17223a;text-align:center}.bigcoin strong{font-size:53px;letter-spacing:-.08em;display:block}.bigcoin small{font-weight:900;letter-spacing:.25em}.float{position:absolute;border:1px solid var(--line);background:#0c1c33;padding:10px 14px;border-radius:12px;color:var(--gold);font-size:13px}.f1{top:13%;right:0}.f2{bottom:12%;left:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px auto 70px}.stat,.card{background:linear-gradient(145deg,#102440,#0b1a30);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;color:var(--gold);margin-top:5px}
-section{padding:76px 0}.section-head{max-width:700px;margin-bottom:32px}.section-head h2{font-size:clamp(30px,4vw,43px);line-height:1.12;margin:10px 0}.section-head p{color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}.tokenomics{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}.total{font-size:clamp(32px,5vw,52px);color:var(--gold);font-weight:850;letter-spacing:-.04em}.alloc{display:grid;gap:16px}.alloc-row{display:grid;gap:7px}.alloc-label{display:flex;justify-content:space-between;gap:12px;font-size:14px}.alloc-label span:last-child{color:var(--gold);font-weight:800}.bar{height:9px;background:#1c2d46;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#b77b2b,#f4d98e)}
-.wallets{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.wallet{display:flex;align-items:center;justify-content:space-between;gap:15px}.wallet-name{display:flex;align-items:center;gap:12px;font-weight:750}.wallet-icon{width:42px;height:42px;border-radius:13px;background:#1b3150;display:grid;place-items:center;color:var(--gold);font-size:20px}.soon{font-size:11px;color:var(--gold);border:1px solid var(--line);padding:5px 9px;border-radius:30px;white-space:nowrap}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stepno{color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.14em}
-.disclaimer{border:1px solid #d9a94d55;background:#8a632016;padding:18px 20px;border-radius:14px;color:#d8c9a8;font-size:13px}
-footer{border-top:1px solid rgba(255,255,255,.08);padding:30px 0;color:#8494ab;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.mobile-menu{display:none}
-@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding:62px 0 42px;gap:12px}.hero-art{min-height:300px}.bigcoin{width:190px;height:190px}.bigcoin strong{font-size:45px}.stats{margin-bottom:35px}.tokenomics{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
-@media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}.nav>.btn{padding:9px 13px;font-size:12px}.hero h1{font-size:43px}.lead{font-size:16px}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:16px}.stat strong{font-size:20px}.wallets{grid-template-columns:1fr}.wallet{padding:17px}.actions .btn{width:100%}section{padding:58px 0}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Dola Coin (DOLA): projeto de utilidade digital e pagamentos na BNB Smart Chain. Conheça a proposta e os parâmetros do projeto.">
+  <title>Dola Coin — Utilidade digital em movimento</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121d30;
+      --panel2: #17243a;
+      --text: #f4f7fb;
+      --muted: #a9b6c9;
+      --gold: #e9b85c;
+      --gold2: #f7d995;
+      --line: rgba(255,255,255,.11);
+      --green: #65d6ad;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 85% 8%, rgba(233,184,92,.13), transparent 28rem),
+        radial-gradient(circle at 8% 45%, rgba(64,120,190,.13), transparent 32rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); background: rgba(11,18,32,.82); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .2px; }
+    .coin { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #192235; font-weight: 900; font-size: 22px; background: linear-gradient(145deg, #ffe6a8, #c58a35); box-shadow: 0 8px 28px rgba(233,184,92,.2); }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 1.7px; }
+    .links { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: 14px; }
+    .links a:hover { color: var(--gold2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 12px; background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #182235; font-weight: 800; border: 0; cursor: pointer; }
+    .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .hero { padding: 88px 0 78px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--gold2); border: 1px solid rgba(233,184,92,.3); background: rgba(233,184,92,.08); padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    h1 { margin: 20px 0; font-size: clamp(42px, 6vw, 70px); line-height: 1.04; letter-spacing: -2.8px; }
+    h1 span { color: var(--gold2); }
+    .lead { color: var(--muted); font-size: 18px; max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); font-weight: 700; }
+    .hero-note { color: #8796aa; font-size: 12px; margin-top: 20px; }
+    .coin-stage { min-height: 360px; display: grid; place-items: center; position: relative; }
+    .orbit { width: min(330px, 78vw); aspect-ratio: 1; border: 1px solid rgba(233,184,92,.24); border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 90px rgba(233,184,92,.08), inset 0 0 70px rgba(233,184,92,.05); position: relative; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; inset: 22px; border: 1px dashed rgba(233,184,92,.2); border-radius: 50%; }
+    .orbit:after { inset: -22px; border-style: solid; opacity: .35; }
+    .big-coin { width: 190px; height: 190px; border-radius: 50%; display: grid; place-items: center; color: #2a2418; font-size: 84px; font-weight: 950; background: radial-gradient(circle at 32% 25%, #fff1c6, #e9b85c 48%, #9e6826 100%); border: 8px solid rgba(255,255,255,.25); box-shadow: 0 22px 65px rgba(0,0,0,.42), inset 0 0 0 5px rgba(112,72,22,.22); text-shadow: 0 2px 1px rgba(255,255,255,.35); }
+    .float-tag { position: absolute; padding: 9px 13px; border-radius: 12px; background: #17243a; border: 1px solid var(--line); color: var(--muted); font-size: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+    .tag-one { top: 38px; right: -8px; } .tag-two { bottom: 42px; left: -8px; }
+    section { padding: 70px 0; }
+    .section-head { max-width: 700px; margin-bottom: 30px; }
+    .kicker { color: var(--gold); font-size: 12px; font-weight: 900; letter-spacing: 1.8px; text-transform: uppercase; }
+    h2 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -1px; }
+    .section-head p, .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 24px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(23,36,58,.9), rgba(18,29,48,.82)); border-radius: 18px; }
+    .card-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(233,184,92,.12); color: var(--gold2); font-size: 20px; margin-bottom: 17px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .token-panel { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: stretch; }
+    .token-intro { padding: 30px; border-radius: 20px; background: linear-gradient(145deg, rgba(233,184,92,.16), rgba(23,36,58,.65)); border: 1px solid rgba(233,184,92,.2); }
+    .token-intro .symbol { font-size: 48px; color: var(--gold2); font-weight: 900; line-height: 1; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat { padding: 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+    .stat span { color: var(--muted); font-size: 13px; display: block; }
+    .stat strong { display: block; margin-top: 7px; font-size: 21px; }
+    .notice { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--gold); background: rgba(233,184,92,.07); color: var(--muted); border-radius: 0 12px 12px 0; font-size: 13px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .step:before { counter-increment: step; content: "0" counter(step); color: var(--gold); font-weight: 900; font-size: 13px; letter-spacing: 1px; }
+    .step h3 { margin: 12px 0 6px; } .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .faq { display: grid; gap: 12px; max-width: 850px; }
+    details { padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    summary { cursor: pointer; font-weight: 750; } details p { color: var(--muted); margin-bottom: 0; }
+    .closing { text-align: center; padding: 55px 25px; border-radius: 22px; border: 1px solid rgba(233,184,92,.22); background: radial-gradient(circle at 50% 0, rgba(233,184,92,.15), transparent 65%), var(--panel); }
+    .closing p { color: var(--muted); max-width: 650px; margin: 0 auto 22px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #8998ad; font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .links { display: none; } .hero { grid-template-columns: 1fr; padding-top: 60px; gap: 20px; }
+      .coin-stage { min-height: 300px; } .grid, .steps { grid-template-columns: 1fr; }
+      .token-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, var(--max)); } .nav { min-height: 66px; }
+      .nav .btn { padding: 10px 12px; font-size: 12px; } h1 { letter-spacing: -1.7px; }
+      .stats { grid-template-columns: 1fr 1fr; } .stat { padding: 16px; } .stat strong { font-size: 17px; }
+      .big-coin { width: 155px; height: 155px; font-size: 68px; }
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#inicio"><span class="coinmark">D</span><span>DOLA <span>COIN</span></span></a>
-  <nav aria-label="Navegação principal"><a href="#sobre">Sobre</a><a href="#tokenomics">Tokenomics</a><a href="#carteiras">Carteiras</a><a href="#roadmap">Roadmap</a></nav>
-  <a class="btn secondary" href="#carteiras">Carteiras</a>
-</div></header>
-<main>
-<section class="wrap hero" id="inicio">
- <div><div class="eyebrow">Digital Payments &amp; Utility</div>
-  <h1>Uma nova visão para os <em>pagamentos digitais.</em></h1>
-  <p class="lead">Dola Coin é um projeto em desenvolvimento com foco em pagamentos e utilidade digital, planejado para a BNB Smart Chain.</p>
-  <div class="actions"><a class="btn" href="#sobre">Conheça o projeto <span>→</span></a><a class="btn secondary" href="#tokenomics">Ver tokenomics</a></div>
-  <p class="note">Projeto em desenvolvimento. Ainda não há venda, negociação ou contrato oficial anunciado.</p>
- </div>
- <div class="hero-art" aria-label="Moeda dourada conceitual DOLA"><div class="halo"><div class="bigcoin"><div><strong>DOLA</strong><small>DOLA COIN</small></div></div></div><div class="float f1">BNB SMART CHAIN</div><div class="float f2">PAGAMENTOS • UTILIDADE</div></div>
-</section>
-<div class="wrap stats">
- <div class="stat"><small>Oferta total planejada</small><strong>1.000.000.000</strong></div>
- <div class="stat"><small>Símbolo</small><strong>DOLA</strong></div>
- <div class="stat"><small>Rede planejada</small><strong>BNB Chain</strong></div>
-</div>
-<section id="sobre"><div class="wrap">
- <div class="section-head"><div class="eyebrow">O projeto</div><h2>Tecnologia com propósito.</h2><p>A proposta da Dola Coin é construir uma infraestrutura digital simples e transparente, com foco em pagamentos e futuras utilidades. O projeto será desenvolvido por etapas, com documentação clara e atenção à segurança.</p></div>
- <div class="grid2">
-  <article class="card"><h3>Pagamentos digitais</h3><p>Planejamento de uma moeda digital que possa apoiar experiências de pagamento, sujeito à implementação técnica e às regras aplicáveis.</p></article>
-  <article class="card"><h3>Utilidade digital</h3><p>Estrutura para futuras aplicações e integrações, que serão divulgadas somente quando estiverem definidas e disponíveis.</p></article>
- </div>
-</div></section>
-<section id="tokenomics"><div class="wrap">
- <div class="section-head"><div class="eyebrow">Tokenomics planejada</div><h2>Distribuição transparente.</h2><p>Alocação inicial definida para planejamento. Regras de vesting, bloqueios e carteiras de destino ainda precisarão ser especificadas antes da implantação.</p></div>
- <div class="tokenomics">
-  <div class="card"><div class="eyebrow">Oferta total planejada</div><div class="total">1 bilhão</div><p style="color:var(--muted)">DOLA · BNB Smart Chain · Padrão BEP-20 planejado</p></div>
-  <div class="alloc">
-   <div class="alloc-row"><div class="alloc-label"><strong>Comunidade</strong><span>40% · 400.000.000</span></div><div class="bar"><div class="fill" style="width:40%"></div></div></div>
-   <div class="alloc-row"><div class="alloc-label"><strong>Liquidez</strong><span>25% · 250.000.000</span></div><div class="bar"><div class="fill" style="width:25%"></div></div></div>
-   <div class="alloc-row"><div class="alloc-label"><strong>Tesouro</strong><span>18% · 180.000.000</span></div><div class="bar"><div class="fill" style="width:18%"></div></div></div>
-   <div class="alloc-row"><div class="alloc-label"><strong>Equipe</strong><span>12% · 120.000.000</span></div><div class="bar"><div class="fill" style="width:12%"></div></div></div>
-   <div class="alloc-row"><div class="alloc-label"><strong>Parceiros</strong><span>5% · 50.000.000</span></div><div class="bar"><div class="fill" style="width:5%"></div></div></div>
-  </div>
- </div>
-</div></section>
-<section id="carteiras"><div class="wrap">
- <div class="section-head"><div class="eyebrow">Acesso à carteira</div><h2>Conexão preparada para o futuro.</h2><p>O espaço para integração está previsto. A conexão real será ativada somente depois da publicação e verificação do contrato oficial.</p></div>
- <div class="wallets">
-  <div class="card wallet"><div class="wallet-name"><div class="wallet-icon">M</div><div>MetaMask<br><small style="color:var(--muted);font-weight:400">Integração planejada</small></div></div><span class="soon">EM BREVE</span></div>
-  <div class="card wallet"><div class="wallet-name"><div class="wallet-icon">T</div><div>Trust Wallet<br><small style="color:var(--muted);font-weight:400">Integração planejada</small></div></div><span class="soon">EM BREVE</span></div>
- </div>
- <p class="note">Nunca informe sua frase de recuperação ou chave privada para conectar uma carteira.</p>
-</div></section>
-<section id="roadmap"><div class="wrap">
- <div class="section-head"><div class="eyebrow">Etapas do projeto</div><h2>Construção responsável, etapa por etapa.</h2></div>
- <div class="steps">
-  <article class="card"><div class="stepno">FASE 01</div><h3>Fundação</h3><p>Identidade visual, site, documentação inicial e definição de regras do projeto.</p></article>
-  <article class="card"><div class="stepno">FASE 02</div><h3>Desenvolvimento</h3><p>Especificação técnica, revisão de segurança e planejamento do contrato BEP-20.</p></article>
-  <article class="card"><div class="stepno">FASE 03</div><h3>Preparação para lançamento</h3><p>Auditoria, publicação de endereços oficiais e integrações, se aprovadas e concluídas.</p></article>
- </div>
-</div></section>
-<section><div class="wrap"><div class="disclaimer"><strong>Informação importante:</strong> Dola Coin está em fase de planejamento. Este site é uma apresentação informativa, não constitui oferta de investimento, promessa de valorização ou recomendação financeira. O contrato, endereço oficial, auditoria, liquidez e funcionalidades ainda não foram implantados ou verificados.</div></div></section>
-</main>
-<footer><div class="wrap foot"><div>© 2026 Dola Coin · Projeto em desenvolvimento</div><div>BNB Smart Chain · DOLA</div></div></footer>
-</body></html>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Dola Coin início">
+        <span class="coin">D</span>
+        <span>DOLA COIN<small>UTILIDADE DIGITAL</small></span>
+      </a>
+      <nav class="links" aria-label="Navegação principal">
+        <a href="#projeto">Projeto</a><a href="#token">Token</a><a href="#utilidade">Utilidade</a><a href="#faq">Perguntas</a>
+      </nav>
+      <a class="btn" href="#token">Conhecer DOLA <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="inicio">
+      <div>
+        <span class="eyebrow"><span aria-hidden="true">✦</span> Projeto em desenvolvimento</span>
+        <h1>O próximo passo da <span>utilidade digital.</span></h1>
+        <p class="lead">Dola Coin é uma proposta de ativo digital voltada a pagamentos e utilidade digital, com planejamento para operar na BNB Smart Chain.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projeto">Conheça o projeto <span aria-hidden="true">→</span></a>
+          <a class="btn-outline" href="#token">Ver dados do token</a>
+        </div>
+        <p class="hero-note">Informações institucionais. Este site não oferece compra, venda ou promessa de valorização.</p>
+      </div>
+      <div class="coin-stage" aria-label="Ilustração dourada da moeda Dola Coin">
+        <div class="orbit">
+          <div class="big-coin">D</div>
+          <span class="float-tag tag-one">DOLA · Digital</span>
+          <span class="float-tag tag-two">BNB Smart Chain</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="projeto">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">A proposta</div>
+          <h2>Uma ideia construída com clareza.</h2>
+          <p>A Dola Coin busca desenvolver uma base digital com foco em utilidade. O projeto deve avançar com transparência, documentação pública e segurança antes de qualquer lançamento ou uso financeiro.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon">⌁</div><h3>Pagamentos digitais</h3><p>Explorar aplicações para transferências e pagamentos digitais, conforme a viabilidade técnica e regulatória.</p></article>
+          <article class="card"><div class="card-icon">◇</div><h3>Utilidade</h3><p>Planejar funções reais para o token dentro de um ecossistema digital, sem atribuir benefícios que ainda não existem.</p></article>
+          <article class="card"><div class="card-icon">盾</div><h3>Transparência</h3><p>Publicar informações verificáveis sobre rede, contrato, distribuição e funcionamento antes de disponibilizar o ativo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="token">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Informações do token</div>
+          <h2>Os parâmetros planejados da DOLA.</h2>
+          <p>Os dados abaixo refletem os parâmetros informados para o planejamento do projeto. Eles não confirmam que um token já tenha sido criado ou colocado em circulação.</p>
+        </div>
+        <div class="token-panel">
+          <div class="token-intro">
+            <div class="symbol">DOLA</div>
+            <h3>Dola Coin</h3>
+            <p class="muted">Ativo digital planejado para pagamentos e utilidade digital.</p>
+            <div class="notice">Status: planejamento. Endereço de contrato, auditoria e disponibilidade ainda precisam ser confirmados e publicados.</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span>Nome</span><strong>Dola Coin</strong></div>
+            <div class="stat"><span>Símbolo</span><strong>DOLA</strong></div>
+            <div class="stat"><span>Rede planejada</span><strong>BNB Smart Chain</strong></div>
+            <div class="stat"><span>Oferta planejada</span><strong>1.000.000.000</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="utilidade">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Etapas responsáveis</div>
+          <h2>Construir antes de lançar.</h2>
+          <p>Um caminho de desenvolvimento possível, sujeito a validação técnica, jurídica e operacional.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Documentação</h3><p>Definir regras do token, finalidade, distribuição, riscos e políticas do projeto.</p></article>
+          <article class="step"><h3>Desenvolvimento e revisão</h3><p>Preparar o contrato inteligente, realizar testes e buscar revisão independente de segurança.</p></article>
+          <article class="step"><h3>Publicação transparente</h3><p>Divulgar contrato verificado, documentação e instruções oficiais somente após as validações necessárias.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Dúvidas frequentes</div><h2>O que você precisa saber.</h2></div>
+        <div class="faq">
+          <details><summary>A Dola Coin já está disponível para compra?</summary><p>Este site apresenta o projeto em fase de planejamento. Não há aqui oferta de compra, venda ou negociação.</p></details>
+          <details><summary>Qual rede está prevista?</summary><p>A rede definida para o planejamento é a BNB Smart Chain. A implantação e o endereço do contrato ainda precisam ser confirmados.</p></details>
+          <details><summary>Qual é a oferta planejada?</summary><p>O parâmetro informado para o projeto é de 1 bilhão de tokens. A distribuição final deve ser documentada antes de qualquer lançamento.</p></details>
+          <details><summary>Existe garantia de valorização ou lucro?</summary><p>Não. Criptoativos envolvem riscos elevados, podem perder valor e não oferecem retorno garantido. Nunca invista dinheiro que não possa perder.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap closing">
+        <div class="kicker">Dola Coin</div>
+        <h2>Uma proposta. Transparência em cada etapa.</h2>
+        <p>Acompanhe a evolução do projeto por meio de informações oficiais e verificáveis. Os próximos anúncios devem ser publicados somente quando estiverem confirmados.</p>
+        <a class="btn" href="#inicio">Voltar ao início ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> Dola Coin. Conteúdo informativo.</span>
+      <span>DOLA · Projeto em desenvolvimento</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+        </html>
+        
